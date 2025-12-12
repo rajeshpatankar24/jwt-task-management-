@@ -1,148 +1,66 @@
 # Task Management App
 
-A full-stack task management application with JWT authentication, built with React and Express.js.
+A simple full-stack task management application with JWT authentication.
 
 ## Features
 
-### Authentication
-- User registration and login
-- JWT-based authentication
-- Protected routes
-- Automatic logout on token expiration
-
-### Task Management
-- Create, read, update, and delete tasks
-- Task priorities (Low, Medium, High)
-- Due dates with overdue detection
-- Task status tracking (Pending, In Progress, Completed)
-- Regex-based search functionality
-
-### Advanced Features
+- User registration and login with JWT authentication
+- Create, edit, delete tasks with priorities and due dates
 - Overdue task detection and highlighting
-- Filter tasks by status and priority
-- Real-time task status updates
-- Responsive design for mobile and desktop
+- Search tasks with regex support
+- Filter tasks by status (Pending, In Progress, Completed, Overdue)
+- Responsive design
 
-## Getting Started
+## Tech Stack
 
-### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
+**Frontend:** React, React Router, Axios, CSS3  
+**Backend:** Express.js, JWT, bcryptjs
 
-### Installation
+## Quick Start
 
-1. Clone the repository
-2. Install dependencies for both frontend and backend:
-
+### 1. Install Dependencies
 ```bash
-# Install frontend dependencies
+# Frontend
 npm install
 
-# Install backend dependencies
-cd server
-npm install
-cd ..
+# Backend
+cd server && npm install
 ```
 
-### Running the Application
-
-#### Option 1: Run both frontend and backend together
+### 2. Run the Application
 ```bash
-npm start
-```
+# Start backend (Terminal 1)
+cd server && npm run dev
 
-#### Option 2: Run separately
-```bash
-# Terminal 1 - Backend server (runs on port 5000)
-npm run server
-
-# Terminal 2 - Frontend development server (runs on port 5173)
+# Start frontend (Terminal 2)
 npm run dev
 ```
 
-### Usage
+### 3. Access the App
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:5000
 
-1. Open your browser and navigate to `http://localhost:5173`
-2. Create a new account using the signup form
-3. Login with your credentials
-4. Start creating and managing your tasks!
+## Usage
 
-### API Endpoints
+1. Create an account or login
+2. Add tasks with titles, descriptions, due dates, and priorities
+3. Use search to find tasks (supports regex patterns)
+4. Filter tasks by status or view overdue tasks
+5. Edit or delete tasks as needed
 
-#### Authentication
-- `POST /api/auth/signup` - Register a new user
-- `POST /api/auth/login` - Login user
-- `GET /api/auth/me` - Get current user info
-
-#### Tasks
-- `GET /api/tasks` - Get all tasks for authenticated user
-- `POST /api/tasks` - Create a new task
-- `PUT /api/tasks/:id` - Update a task
-- `DELETE /api/tasks/:id` - Delete a task
-- `GET /api/tasks/search?q=query` - Search tasks with regex support
-- `GET /api/tasks/overdue` - Get overdue tasks
-
-### Search Functionality
-
-The search feature supports regex patterns for advanced searching:
-- Basic text: `meeting`
-- Multiple terms: `urgent|important`
-- Start of line: `^Task`
-- Case-insensitive by default
-
-### Technology Stack
-
-#### Frontend
-- React 19
-- React Router DOM
-- Date-fns for date formatting
-- CSS3 with responsive design
-
-#### Backend
-- Express.js
-- JSON Web Tokens (JWT)
-- bcryptjs for password hashing
-- Express Validator for input validation
-
-### Project Structure
+## Project Structure
 
 ```
 ├── src/
-│   ├── components/
-│   │   ├── Login.jsx
-│   │   ├── Signup.jsx
-│   │   ├── Dashboard.jsx
-│   │   ├── TaskList.jsx
-│   │   ├── TaskForm.jsx
-│   │   ├── SearchBar.jsx
-│   │   └── ProtectedRoute.jsx
-│   ├── contexts/
-│   │   └── AuthContext.jsx
-│   ├── App.jsx
-│   └── main.jsx
+│   ├── components/     # React components
+│   ├── services/       # API calls
+│   ├── App.jsx         # Main app component
+│   └── main.jsx        # Entry point
 ├── server/
-│   ├── routes/
-│   │   ├── auth.js
-│   │   └── tasks.js
-│   ├── middleware/
-│   │   └── auth.js
-│   └── server.js
+│   ├── routes/         # API routes
+│   ├── middleware/     # Auth middleware
+│   └── server.js       # Express server
 └── package.json
 ```
 
-### Security Features
-
-- Password hashing with bcryptjs
-- JWT token validation
-- Protected API routes
-- Input validation and sanitization
-- CORS configuration
-
-### Future Enhancements
-
-- Database integration (MongoDB/PostgreSQL)
-- Email notifications for overdue tasks
-- Task categories and tags
-- File attachments
-- Team collaboration features
-- Task comments and history
+Simple, clean, and functional task management for personal use.
